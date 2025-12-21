@@ -1,0 +1,15 @@
+int reverse(int x){
+    long long reverse_number = 0;
+        while(x!=0){
+            int digit = x%10;
+
+            if (reverse_number > INT_MAX / 10 || (reverse_number == INT_MAX / 10 && digit > 7))
+                return 0;
+            if (reverse_number < INT_MIN / 10 || (reverse_number == INT_MIN / 10 && digit < -8))
+                return 0;
+
+            reverse_number = reverse_number*10 + digit;
+            x=x/10;
+        }
+        return reverse_number;
+}
